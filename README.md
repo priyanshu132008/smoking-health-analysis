@@ -90,31 +90,5 @@ npm run build                          # production build
 ```
 
 *(the embedded `dashboard/src/data/*.json` is kept byte-identical to `data/processed/` by a pytest sync check)*
-
-## ☁️ Deploy on Netlify
-
-The repo ships a ready `netlify.toml` (`base = "dashboard"`, `npm run build`, `.next` + `@netlify/plugin-nextjs`, `serverExternalPackages: ["pdfkit"]`).
-
-| Environment variable | Purpose |
-|---|---|
-| `NVIDIA_API_KEY` `(or NVIDIA_NIM_API_KEY)` | NVIDIA NIM key for the AI Clinical Assistant |
-| `NVIDIA_MODEL` `(or NVIDIA_NIM_MODEL)` | defaults to `nvidia/nemotron-3.5-super-vl-120b-a12b` |
-| `NVIDIA_BASE_URL` | defaults to `https://integrate.api.nvidia.com/v1` |
-
-## 📁 Repository map
-
-```
-├── src/                  audit_and_clean · build_star_schema · export_dashboard_json · generate_pdf_report
-├── tests/                test_metrics_parity.py — 13 tests: rows, FKs, DAX buckets, 4-dp parity, data sync
-├── data/{raw,processed}  10,000-row CSV · clean data · star schema · aggregates + statistical findings
-├── notebooks/            01_eda — executed EDA: hypothesis tests, dose-response, 6 × 300-DPI figures
-├── reports/              Executive PDF (7 pages) + figures/fig1–fig6
-└── dashboard/            Next.js 16 BI dashboard + AI Clinical Assistant + PDF report route
-```
-
----
-
-<div align="center">
-<i>Clinical Teal palette · #0F766E / #0284C7 · risk semantics #16A34A → #DC2626 · Inter + JetBrains Mono</i><br/>
-<b>Prepared by Priyanshu Sawant</b> — SapphireIQ Smoking & Health Analysis case study
+Priyanshu Sawant</b> — SapphireIQ Smoking & Health Analysis case study
 </div>
