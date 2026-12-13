@@ -9,6 +9,8 @@
 ![Next.js](https://img.shields.io/badge/Next.js_16-App_Router-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![Verified by](https://img.shields.io/badge/Pytest-13%2F13_parity_tests-16A34A?style=flat-square)
 
+<img src="brag-output/brag.gif" alt="Smoking & Health BI — 22s launch film: verified KPI dashboard, global cross-filtering, AI Clinical Assistant and 1-click clinical PDF report" width="100%"/>
+
 </div>
 
 > Prepared by **Priyanshu Sawant** — SapphireIQ case study.
