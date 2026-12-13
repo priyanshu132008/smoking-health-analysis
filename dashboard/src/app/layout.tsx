@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const metadata: Metadata = {
-  title: "Smoking & Health BI — SapphireIQ",
+  title: "Smoking & Health BI — Clinical Analytics",
   description: "Clinical executive BI dashboard: 10,000-patient smoking & health cohort analysis",
 };
 

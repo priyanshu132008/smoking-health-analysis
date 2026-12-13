@@ -1,5 +1,5 @@
 /**
- * POST /api/analyst — SapphireIQ AI Clinical Analyst (server-side only).
+  * POST /api/analyst — AI Clinical Assistant (server-side only).
  * NVIDIA NIM chat-completions proxy; never exposes the API key to the client.
  */
 import { NextResponse } from "next/server";

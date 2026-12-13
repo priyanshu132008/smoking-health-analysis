@@ -30,8 +30,7 @@ export default function Sidebar({
           <Activity className="h-5 w-5" />
         </div>
         <div className="leading-tight">
-          <div className="text-sm font-semibold">SapphireIQ</div>
-          <div className="text-[11px] text-muted">Smoking &amp; Health BI</div>
+          <div className="text-sm font-semibold">Smoking &amp; Health BI</div>
           <div className="mt-0.5 text-[10px] italic text-muted">Prepared by Priyanshu Sawant</div>
         </div>
       </div>
