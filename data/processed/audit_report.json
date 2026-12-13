@@ -1,0 +1,182 @@
+{
+  "source_file": "/Users/priyanshusawant13/smoking-health-analysis/data/raw/Smoking_Health_Analysis.csv",
+  "row_count": 10000,
+  "column_count": 15,
+  "columns_raw_to_normalized": {
+    "Patient_ID": "patient_id",
+    "Age": "age",
+    "Gender": "gender",
+    "Region": "region",
+    "Diagnosis_Date": "diagnosis_date",
+    "Smoking_Status": "smoking_status",
+    "Cigarettes_Per_Day": "cigarettes_per_day",
+    "Years_Smoking": "years_smoking",
+    "Diagnosed_Organ": "organ_category",
+    "Health_Condition": "diagnosed_condition",
+    "Total_Cholesterol_mg_dL": "cholesterol_mg_dl",
+    "Systolic_BP_mmHg": "systolic_bp",
+    "Diastolic_BP_mmHg": "diastolic_bp",
+    "BMI": "bmi",
+    "Resting_Heart_Rate_bpm": "resting_heart_rate"
+  },
+  "missing_before": {
+    "Patient_ID": 0,
+    "Age": 0,
+    "Gender": 0,
+    "Region": 0,
+    "Diagnosis_Date": 0,
+    "Smoking_Status": 0,
+    "Cigarettes_Per_Day": 0,
+    "Years_Smoking": 0,
+    "Diagnosed_Organ": 0,
+    "Health_Condition": 0,
+    "Total_Cholesterol_mg_dL": 0,
+    "Systolic_BP_mmHg": 0,
+    "Diastolic_BP_mmHg": 0,
+    "BMI": 0,
+    "Resting_Heart_Rate_bpm": 0
+  },
+  "duplicate_patient_ids": 0,
+  "fully_duplicate_rows": 0,
+  "unique_categorical_values": {
+    "gender": {
+      "Male": 5042,
+      "Female": 4769,
+      "Other": 189
+    },
+    "region": {
+      "North": 2400,
+      "West": 2274,
+      "South": 1971,
+      "East": 1746,
+      "Central": 1609
+    },
+    "smoking_status": {
+      "Never Smoked": 4263,
+      "Current Smoker": 3015,
+      "Former Smoker": 2722
+    },
+    "organ_category": {
+      "Lungs": 2792,
+      "No Recorded Organ Condition": 2773,
+      "Heart": 2197,
+      "Liver": 1231,
+      "Kidneys": 1007
+    },
+    "diagnosed_condition": {
+      "No Diagnosed Condition": 4228,
+      "COPD": 717,
+      "Reduced Lung Function": 689,
+      "Asthma": 550,
+      "Coronary Artery Disease": 530,
+      "Hypertension": 494,
+      "High Cholesterol": 476,
+      "Fatty Liver": 409,
+      "Arrhythmia": 403,
+      "Heart Failure": 285,
+      "Type 2 Diabetes": 267,
+      "Reduced Kidney Function": 252,
+      "Liver Inflammation": 234,
+      "Chronic Kidney Disease": 199,
+      "Kidney Stones": 141,
+      "Reduced Liver Function": 126
+    }
+  },
+  "numeric_summary": {
+    "age": {
+      "min": 18.0,
+      "max": 85.0,
+      "mean": 51.252,
+      "median": 51.0
+    },
+    "cigarettes_per_day": {
+      "min": 0.0,
+      "max": 45.0,
+      "mean": 5.1593,
+      "median": 0.0
+    },
+    "years_smoking": {
+      "min": 0.0,
+      "max": 54.0,
+      "mean": 9.7315,
+      "median": 3.0
+    },
+    "cholesterol_mg_dl": {
+      "min": 110.0,
+      "max": 329.0,
+      "mean": 196.8938,
+      "median": 197.0
+    },
+    "systolic_bp": {
+      "min": 85.0,
+      "max": 186.0,
+      "mean": 123.1957,
+      "median": 123.0
+    },
+    "diastolic_bp": {
+      "min": 50.0,
+      "max": 124.0,
+      "mean": 77.4273,
+      "median": 77.0
+    },
+    "bmi": {
+      "min": 16.0,
+      "max": 45.8,
+      "mean": 26.529120000000002,
+      "median": 26.5
+    },
+    "resting_heart_rate": {
+      "min": 45.0,
+      "max": 118.0,
+      "mean": 74.945,
+      "median": 75.0
+    }
+  },
+  "out_of_range": {
+    "age": {
+      "rule": "18\u2013100",
+      "count": 0,
+      "example_ids": []
+    },
+    "cigarettes_per_day": {
+      "rule": "0\u2013100",
+      "count": 0,
+      "example_ids": []
+    },
+    "years_smoking": {
+      "rule": "0\u201380",
+      "count": 0,
+      "example_ids": []
+    },
+    "cholesterol_mg_dl": {
+      "rule": "100\u2013400",
+      "count": 0,
+      "example_ids": []
+    },
+    "systolic_bp": {
+      "rule": "70\u2013250",
+      "count": 0,
+      "example_ids": []
+    },
+    "diastolic_bp": {
+      "rule": "40\u2013150",
+      "count": 0,
+      "example_ids": []
+    },
+    "bmi": {
+      "rule": "10\u201360",
+      "count": 0,
+      "example_ids": []
+    },
+    "resting_heart_rate": {
+      "rule": "30\u2013200",
+      "count": 0,
+      "example_ids": []
+    }
+  },
+  "consistency": {
+    "never_smoker_with_cigarettes": 0,
+    "age_below_18": 0
+  },
+  "output_file": "/Users/priyanshusawant13/smoking-health-analysis/data/processed/smoking_health_clean.csv"
+}

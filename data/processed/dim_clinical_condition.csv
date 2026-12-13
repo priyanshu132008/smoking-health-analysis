@@ -1,0 +1,81 @@
+condition_key,organ_category,diagnosed_condition,has_condition,bp_risk_category
+1,Heart,Arrhythmia,True,Stage 1 Hypertension
+2,Heart,Arrhythmia,True,Elevated
+3,Heart,Arrhythmia,True,Normal
+4,Heart,Arrhythmia,True,Stage 2 Hypertension
+5,Heart,Coronary Artery Disease,True,Stage 2 Hypertension
+6,Heart,Coronary Artery Disease,True,Elevated
+7,Heart,Coronary Artery Disease,True,Stage 1 Hypertension
+8,Heart,Coronary Artery Disease,True,Normal
+9,Heart,Heart Failure,True,Stage 2 Hypertension
+10,Heart,Heart Failure,True,Stage 1 Hypertension
+11,Heart,Heart Failure,True,Normal
+12,Heart,Heart Failure,True,Elevated
+13,Heart,No Diagnosed Condition,False,Stage 2 Hypertension
+14,Heart,No Diagnosed Condition,False,Stage 1 Hypertension
+15,Heart,No Diagnosed Condition,False,Normal
+16,Heart,No Diagnosed Condition,False,Elevated
+17,Kidneys,Chronic Kidney Disease,True,Stage 2 Hypertension
+18,Kidneys,Chronic Kidney Disease,True,Stage 1 Hypertension
+19,Kidneys,Chronic Kidney Disease,True,Normal
+20,Kidneys,Chronic Kidney Disease,True,Elevated
+21,Kidneys,Kidney Stones,True,Normal
+22,Kidneys,Kidney Stones,True,Elevated
+23,Kidneys,Kidney Stones,True,Stage 2 Hypertension
+24,Kidneys,Kidney Stones,True,Stage 1 Hypertension
+25,Kidneys,No Diagnosed Condition,False,Stage 1 Hypertension
+26,Kidneys,No Diagnosed Condition,False,Normal
+27,Kidneys,No Diagnosed Condition,False,Elevated
+28,Kidneys,No Diagnosed Condition,False,Stage 2 Hypertension
+29,Kidneys,Reduced Kidney Function,True,Elevated
+30,Kidneys,Reduced Kidney Function,True,Normal
+31,Kidneys,Reduced Kidney Function,True,Stage 2 Hypertension
+32,Kidneys,Reduced Kidney Function,True,Stage 1 Hypertension
+33,Liver,Fatty Liver,True,Stage 1 Hypertension
+34,Liver,Fatty Liver,True,Stage 2 Hypertension
+35,Liver,Fatty Liver,True,Normal
+36,Liver,Fatty Liver,True,Elevated
+37,Liver,Liver Inflammation,True,Elevated
+38,Liver,Liver Inflammation,True,Stage 1 Hypertension
+39,Liver,Liver Inflammation,True,Normal
+40,Liver,Liver Inflammation,True,Stage 2 Hypertension
+41,Liver,No Diagnosed Condition,False,Stage 2 Hypertension
+42,Liver,No Diagnosed Condition,False,Stage 1 Hypertension
+43,Liver,No Diagnosed Condition,False,Elevated
+44,Liver,No Diagnosed Condition,False,Normal
+45,Liver,Reduced Liver Function,True,Normal
+46,Liver,Reduced Liver Function,True,Stage 1 Hypertension
+47,Liver,Reduced Liver Function,True,Stage 2 Hypertension
+48,Liver,Reduced Liver Function,True,Elevated
+49,Lungs,Asthma,True,Elevated
+50,Lungs,Asthma,True,Stage 1 Hypertension
+51,Lungs,Asthma,True,Stage 2 Hypertension
+52,Lungs,Asthma,True,Normal
+53,Lungs,COPD,True,Stage 2 Hypertension
+54,Lungs,COPD,True,Normal
+55,Lungs,COPD,True,Elevated
+56,Lungs,COPD,True,Stage 1 Hypertension
+57,Lungs,No Diagnosed Condition,False,Stage 2 Hypertension
+58,Lungs,No Diagnosed Condition,False,Normal
+59,Lungs,No Diagnosed Condition,False,Stage 1 Hypertension
+60,Lungs,No Diagnosed Condition,False,Elevated
+61,Lungs,Reduced Lung Function,True,Stage 1 Hypertension
+62,Lungs,Reduced Lung Function,True,Stage 2 Hypertension
+63,Lungs,Reduced Lung Function,True,Elevated
+64,Lungs,Reduced Lung Function,True,Normal
+65,No Recorded Organ Condition,High Cholesterol,True,Stage 2 Hypertension
+66,No Recorded Organ Condition,High Cholesterol,True,Normal
+67,No Recorded Organ Condition,High Cholesterol,True,Stage 1 Hypertension
+68,No Recorded Organ Condition,High Cholesterol,True,Elevated
+69,No Recorded Organ Condition,Hypertension,True,Stage 1 Hypertension
+70,No Recorded Organ Condition,Hypertension,True,Normal
+71,No Recorded Organ Condition,Hypertension,True,Stage 2 Hypertension
+72,No Recorded Organ Condition,Hypertension,True,Elevated
+73,No Recorded Organ Condition,No Diagnosed Condition,False,Normal
+74,No Recorded Organ Condition,No Diagnosed Condition,False,Stage 2 Hypertension
+75,No Recorded Organ Condition,No Diagnosed Condition,False,Stage 1 Hypertension
+76,No Recorded Organ Condition,No Diagnosed Condition,False,Elevated
+77,No Recorded Organ Condition,Type 2 Diabetes,True,Stage 2 Hypertension
+78,No Recorded Organ Condition,Type 2 Diabetes,True,Normal
+79,No Recorded Organ Condition,Type 2 Diabetes,True,Stage 1 Hypertension
+80,No Recorded Organ Condition,Type 2 Diabetes,True,Elevated

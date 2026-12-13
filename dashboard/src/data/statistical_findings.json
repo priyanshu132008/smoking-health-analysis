@@ -1,0 +1,842 @@
+{
+  "anova_biomarkers": [
+    {
+      "biomarker": "Systolic BP (mmHg)",
+      "never": 121.99835796387521,
+      "former": 121.93828067597354,
+      "current": 126.02388059701492,
+      "current_minus_never": 4.025522633139715,
+      "F_stat": 71.88891894371892,
+      "p_anova": 1.0032772931891116e-31,
+      "p_kruskal": 2.4690838589407848e-29,
+      "significant": true
+    },
+    {
+      "biomarker": "Diastolic BP (mmHg)",
+      "never": 77.50950035186489,
+      "former": 77.07421013960324,
+      "current": 77.62985074626866,
+      "current_minus_never": 0.12035039440377204,
+      "F_stat": 2.405982786433729,
+      "p_anova": 0.09022904264919428,
+      "p_kruskal": 0.06525519578963776,
+      "significant": false
+    },
+    {
+      "biomarker": "Total Cholesterol (mg/dL)",
+      "never": 194.3959652826648,
+      "former": 194.59625275532696,
+      "current": 202.49983416252073,
+      "current_minus_never": 8.103868879855924,
+      "F_stat": 64.06433151113183,
+      "p_anova": 2.2594548861374373e-28,
+      "p_kruskal": 6.723555130038916e-28,
+      "significant": true
+    },
+    {
+      "biomarker": "BMI (kg/m\u00b2)",
+      "never": 26.464156697161624,
+      "former": 26.552608376193973,
+      "current": 26.59976782752902,
+      "current_minus_never": 0.1356111303673977,
+      "F_stat": 0.7441530198049789,
+      "p_anova": 0.4751628781707974,
+      "p_kruskal": 0.4638450007800591,
+      "significant": false
+    },
+    {
+      "biomarker": "Resting Heart Rate (bpm)",
+      "never": 74.01501290171241,
+      "former": 74.1565025716385,
+      "current": 76.97180762852405,
+      "current_minus_never": 2.956794726811637,
+      "F_stat": 73.77655578254142,
+      "p_anova": 1.5610048657660848e-32,
+      "p_kruskal": 9.214176999174169e-30,
+      "significant": true
+    }
+  ],
+  "chi_square": [
+    {
+      "comparison": "Smoking Status \u00d7 Diagnosed Condition (binary)",
+      "chi2": 1.5959797308317034,
+      "dof": 2,
+      "p_value": 0.45023308420474595,
+      "significant": false
+    },
+    {
+      "comparison": "Smoking Status \u00d7 Organ Category",
+      "chi2": 7.564326633241217,
+      "dof": 8,
+      "p_value": 0.47714083725924294,
+      "significant": false
+    },
+    {
+      "comparison": "Gender \u00d7 Smoking Status",
+      "chi2": 7.573517345317457,
+      "dof": 4,
+      "p_value": 0.10851084288356963,
+      "significant": false
+    },
+    {
+      "comparison": "Region \u00d7 Smoking Status",
+      "chi2": 5.945814284319743,
+      "dof": 8,
+      "p_value": 0.6533015729865584,
+      "significant": false
+    },
+    {
+      "comparison": "Age Group \u00d7 Diagnosed Condition (binary)",
+      "chi2": 5.747733398205877,
+      "dof": 3,
+      "p_value": 0.12454978213235247,
+      "significant": false
+    },
+    {
+      "comparison": "Age Group \u00d7 BP Risk Category",
+      "chi2": 258.52073782796504,
+      "dof": 3,
+      "p_value": 9.392757019003276e-56,
+      "significant": true
+    }
+  ],
+  "dose_response": [
+    {
+      "outcome": "Lung conditions (COPD/RLF/Asthma)",
+      "exposure": "pack_years",
+      "point_biserial_r": -0.04471256714567533,
+      "p_pb": 0.014075417010736037,
+      "spearman_rho": -0.04300946811904291,
+      "p_spearman": 0.018190322766235383
+    },
+    {
+      "outcome": "Lung conditions (COPD/RLF/Asthma)",
+      "exposure": "cigarettes_per_day",
+      "point_biserial_r": -0.03791972649988981,
+      "p_pb": 0.037340622543210286,
+      "spearman_rho": -0.039306700302322306,
+      "p_spearman": 0.030909855964603054
+    },
+    {
+      "outcome": "Lung conditions (COPD/RLF/Asthma)",
+      "exposure": "years_smoking",
+      "point_biserial_r": -0.03449504812965447,
+      "p_pb": 0.0582426253540834,
+      "spearman_rho": -0.03449390179034121,
+      "p_spearman": 0.05825098679725058
+    },
+    {
+      "outcome": "Cardiometabolic conditions",
+      "exposure": "pack_years",
+      "point_biserial_r": -0.018701731339608854,
+      "p_pb": 0.3046288248532763,
+      "spearman_rho": -0.022884392669707314,
+      "p_spearman": 0.2090424116478493
+    },
+    {
+      "outcome": "Cardiometabolic conditions",
+      "exposure": "cigarettes_per_day",
+      "point_biserial_r": 0.005580178838124013,
+      "p_pb": 0.7593934033318469,
+      "spearman_rho": 0.009314271076508203,
+      "p_spearman": 0.6091854871672154
+    },
+    {
+      "outcome": "Cardiometabolic conditions",
+      "exposure": "years_smoking",
+      "point_biserial_r": -0.027763444136393735,
+      "p_pb": 0.12747748578593157,
+      "spearman_rho": -0.03067619340159123,
+      "p_spearman": 0.09216284197293746
+    },
+    {
+      "outcome": "Stage 2 Hypertension",
+      "exposure": "pack_years",
+      "point_biserial_r": 0.06081677157944899,
+      "p_pb": 0.00083448019517795,
+      "spearman_rho": 0.08033270050638648,
+      "p_spearman": 1.0040516762030103e-05
+    },
+    {
+      "outcome": "Stage 2 Hypertension",
+      "exposure": "cigarettes_per_day",
+      "point_biserial_r": 0.005440753371454296,
+      "p_pb": 0.7652263864848179,
+      "spearman_rho": 0.0029459304605096333,
+      "p_spearman": 0.8715488647160493
+    },
+    {
+      "outcome": "Stage 2 Hypertension",
+      "exposure": "years_smoking",
+      "point_biserial_r": 0.09172105430156499,
+      "p_pb": 4.538508923914109e-07,
+      "spearman_rho": 0.09434168589020235,
+      "p_spearman": 2.1070232627183598e-07
+    }
+  ],
+  "pack_years_gradient": [
+    {
+      "outcome": "Stage 2 Hypertension",
+      "q1_low": 23.16753926701571,
+      "q2": 26.40750670241287,
+      "q3": 27.453580901856768,
+      "q4_high": 33.15579227696405,
+      "q4_minus_q1": 9.988253009948341,
+      "p_trend": 0.000198198605998725
+    },
+    {
+      "outcome": "Lung conditions",
+      "q1_low": 22.25130890052356,
+      "q2": 19.839142091152816,
+      "q3": 18.96551724137931,
+      "q4_high": 16.77762982689747,
+      "q4_minus_q1": -5.473679073626091,
+      "p_trend": 0.05941554408106392
+    },
+    {
+      "outcome": "Cardiometabolic conditions",
+      "q1_low": 24.345549738219894,
+      "q2": 21.447721179624665,
+      "q3": 23.342175066312997,
+      "q4_high": 21.03861517976032,
+      "q4_minus_q1": -3.3069345584595737,
+      "p_trend": 0.36439652559310337
+    }
+  ],
+  "demographics": [
+    {
+      "age_group": "18\u201329",
+      "gender": "Female",
+      "region": "Central",
+      "patients": 130,
+      "stage2_pct": 18.4615,
+      "cond_pct": 56.9231,
+      "avg_pack_years": 0.9781
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Female",
+      "region": "East",
+      "patients": 157,
+      "stage2_pct": 17.8344,
+      "cond_pct": 57.3248,
+      "avg_pack_years": 0.7175
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Female",
+      "region": "North",
+      "patients": 204,
+      "stage2_pct": 16.1765,
+      "cond_pct": 59.3137,
+      "avg_pack_years": 1.0914
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Female",
+      "region": "South",
+      "patients": 169,
+      "stage2_pct": 17.7515,
+      "cond_pct": 61.5385,
+      "avg_pack_years": 0.9322
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Female",
+      "region": "West",
+      "patients": 206,
+      "stage2_pct": 15.534,
+      "cond_pct": 61.6505,
+      "avg_pack_years": 0.9845
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Male",
+      "region": "Central",
+      "patients": 134,
+      "stage2_pct": 11.194,
+      "cond_pct": 52.9851,
+      "avg_pack_years": 1.2358
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Male",
+      "region": "East",
+      "patients": 167,
+      "stage2_pct": 16.7665,
+      "cond_pct": 59.8802,
+      "avg_pack_years": 1.0701
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Male",
+      "region": "North",
+      "patients": 225,
+      "stage2_pct": 18.6667,
+      "cond_pct": 58.6667,
+      "avg_pack_years": 0.9858
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Male",
+      "region": "South",
+      "patients": 166,
+      "stage2_pct": 13.253,
+      "cond_pct": 57.8313,
+      "avg_pack_years": 0.8048
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Male",
+      "region": "West",
+      "patients": 183,
+      "stage2_pct": 19.1257,
+      "cond_pct": 60.6557,
+      "avg_pack_years": 0.8809
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Other",
+      "region": "Central",
+      "patients": 3,
+      "stage2_pct": 33.3333,
+      "cond_pct": 66.6667,
+      "avg_pack_years": 0.0
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Other",
+      "region": "East",
+      "patients": 8,
+      "stage2_pct": 12.5,
+      "cond_pct": 62.5,
+      "avg_pack_years": 0.8375
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Other",
+      "region": "North",
+      "patients": 3,
+      "stage2_pct": 66.6667,
+      "cond_pct": 100.0,
+      "avg_pack_years": 0.75
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Other",
+      "region": "South",
+      "patients": 9,
+      "stage2_pct": 22.2222,
+      "cond_pct": 77.7778,
+      "avg_pack_years": 0.8389
+    },
+    {
+      "age_group": "18\u201329",
+      "gender": "Other",
+      "region": "West",
+      "patients": 10,
+      "stage2_pct": 10.0,
+      "cond_pct": 70.0,
+      "avg_pack_years": 0.0
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Female",
+      "region": "Central",
+      "patients": 188,
+      "stage2_pct": 18.617,
+      "cond_pct": 67.0213,
+      "avg_pack_years": 1.8689
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Female",
+      "region": "East",
+      "patients": 180,
+      "stage2_pct": 17.2222,
+      "cond_pct": 62.2222,
+      "avg_pack_years": 3.3208
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Female",
+      "region": "North",
+      "patients": 242,
+      "stage2_pct": 12.3967,
+      "cond_pct": 61.5702,
+      "avg_pack_years": 3.1494
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Female",
+      "region": "South",
+      "patients": 228,
+      "stage2_pct": 12.7193,
+      "cond_pct": 61.4035,
+      "avg_pack_years": 2.9452
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Female",
+      "region": "West",
+      "patients": 234,
+      "stage2_pct": 18.3761,
+      "cond_pct": 61.1111,
+      "avg_pack_years": 2.306
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Male",
+      "region": "Central",
+      "patients": 183,
+      "stage2_pct": 20.2186,
+      "cond_pct": 55.7377,
+      "avg_pack_years": 3.2792
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Male",
+      "region": "East",
+      "patients": 188,
+      "stage2_pct": 18.0851,
+      "cond_pct": 56.9149,
+      "avg_pack_years": 3.1404
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Male",
+      "region": "North",
+      "patients": 265,
+      "stage2_pct": 18.4906,
+      "cond_pct": 61.5094,
+      "avg_pack_years": 2.7957
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Male",
+      "region": "South",
+      "patients": 209,
+      "stage2_pct": 15.311,
+      "cond_pct": 49.2823,
+      "avg_pack_years": 3.4105
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Male",
+      "region": "West",
+      "patients": 252,
+      "stage2_pct": 15.873,
+      "cond_pct": 52.381,
+      "avg_pack_years": 2.6442
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Other",
+      "region": "Central",
+      "patients": 2,
+      "stage2_pct": 100.0,
+      "cond_pct": 0.0,
+      "avg_pack_years": 0.0
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Other",
+      "region": "East",
+      "patients": 7,
+      "stage2_pct": 28.5714,
+      "cond_pct": 85.7143,
+      "avg_pack_years": 2.5286
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Other",
+      "region": "North",
+      "patients": 10,
+      "stage2_pct": 10.0,
+      "cond_pct": 70.0,
+      "avg_pack_years": 2.395
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Other",
+      "region": "South",
+      "patients": 12,
+      "stage2_pct": 8.3333,
+      "cond_pct": 41.6667,
+      "avg_pack_years": 5.7333
+    },
+    {
+      "age_group": "30\u201344",
+      "gender": "Other",
+      "region": "West",
+      "patients": 13,
+      "stage2_pct": 30.7692,
+      "cond_pct": 61.5385,
+      "avg_pack_years": 1.7846
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Female",
+      "region": "Central",
+      "patients": 154,
+      "stage2_pct": 21.4286,
+      "cond_pct": 57.1429,
+      "avg_pack_years": 4.8935
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Female",
+      "region": "East",
+      "patients": 192,
+      "stage2_pct": 23.9583,
+      "cond_pct": 56.7708,
+      "avg_pack_years": 4.4133
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Female",
+      "region": "North",
+      "patients": 255,
+      "stage2_pct": 27.451,
+      "cond_pct": 56.0784,
+      "avg_pack_years": 5.4929
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Female",
+      "region": "South",
+      "patients": 212,
+      "stage2_pct": 25.4717,
+      "cond_pct": 50.9434,
+      "avg_pack_years": 4.2241
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Female",
+      "region": "West",
+      "patients": 242,
+      "stage2_pct": 26.8595,
+      "cond_pct": 54.5455,
+      "avg_pack_years": 5.2866
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Male",
+      "region": "Central",
+      "patients": 209,
+      "stage2_pct": 26.7943,
+      "cond_pct": 55.9809,
+      "avg_pack_years": 5.0249
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Male",
+      "region": "East",
+      "patients": 198,
+      "stage2_pct": 19.697,
+      "cond_pct": 58.5859,
+      "avg_pack_years": 5.0904
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Male",
+      "region": "North",
+      "patients": 287,
+      "stage2_pct": 27.1777,
+      "cond_pct": 62.0209,
+      "avg_pack_years": 4.8751
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Male",
+      "region": "South",
+      "patients": 227,
+      "stage2_pct": 22.0264,
+      "cond_pct": 55.5066,
+      "avg_pack_years": 4.4555
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Male",
+      "region": "West",
+      "patients": 268,
+      "stage2_pct": 27.2388,
+      "cond_pct": 54.1045,
+      "avg_pack_years": 5.2935
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Other",
+      "region": "Central",
+      "patients": 4,
+      "stage2_pct": 25.0,
+      "cond_pct": 25.0,
+      "avg_pack_years": 3.8375
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Other",
+      "region": "East",
+      "patients": 6,
+      "stage2_pct": 16.6667,
+      "cond_pct": 33.3333,
+      "avg_pack_years": 0.7
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Other",
+      "region": "North",
+      "patients": 10,
+      "stage2_pct": 20.0,
+      "cond_pct": 40.0,
+      "avg_pack_years": 2.165
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Other",
+      "region": "South",
+      "patients": 6,
+      "stage2_pct": 33.3333,
+      "cond_pct": 33.3333,
+      "avg_pack_years": 0.9333
+    },
+    {
+      "age_group": "45\u201359",
+      "gender": "Other",
+      "region": "West",
+      "patients": 9,
+      "stage2_pct": 0.0,
+      "cond_pct": 55.5556,
+      "avg_pack_years": 1.6
+    },
+    {
+      "age_group": "60+",
+      "gender": "Female",
+      "region": "Central",
+      "patients": 307,
+      "stage2_pct": 32.899,
+      "cond_pct": 56.0261,
+      "avg_pack_years": 6.9169
+    },
+    {
+      "age_group": "60+",
+      "gender": "Female",
+      "region": "East",
+      "patients": 296,
+      "stage2_pct": 30.4054,
+      "cond_pct": 51.3514,
+      "avg_pack_years": 6.8537
+    },
+    {
+      "age_group": "60+",
+      "gender": "Female",
+      "region": "North",
+      "patients": 413,
+      "stage2_pct": 29.54,
+      "cond_pct": 59.322,
+      "avg_pack_years": 6.8815
+    },
+    {
+      "age_group": "60+",
+      "gender": "Female",
+      "region": "South",
+      "patients": 357,
+      "stage2_pct": 32.493,
+      "cond_pct": 58.8235,
+      "avg_pack_years": 5.2151
+    },
+    {
+      "age_group": "60+",
+      "gender": "Female",
+      "region": "West",
+      "patients": 403,
+      "stage2_pct": 34.4913,
+      "cond_pct": 55.8313,
+      "avg_pack_years": 6.5273
+    },
+    {
+      "age_group": "60+",
+      "gender": "Male",
+      "region": "Central",
+      "patients": 282,
+      "stage2_pct": 33.3333,
+      "cond_pct": 57.0922,
+      "avg_pack_years": 9.4117
+    },
+    {
+      "age_group": "60+",
+      "gender": "Male",
+      "region": "East",
+      "patients": 321,
+      "stage2_pct": 32.0872,
+      "cond_pct": 54.2056,
+      "avg_pack_years": 6.616
+    },
+    {
+      "age_group": "60+",
+      "gender": "Male",
+      "region": "North",
+      "patients": 467,
+      "stage2_pct": 34.2612,
+      "cond_pct": 58.6724,
+      "avg_pack_years": 6.7421
+    },
+    {
+      "age_group": "60+",
+      "gender": "Male",
+      "region": "South",
+      "patients": 364,
+      "stage2_pct": 35.7143,
+      "cond_pct": 59.8901,
+      "avg_pack_years": 7.0876
+    },
+    {
+      "age_group": "60+",
+      "gender": "Male",
+      "region": "West",
+      "patients": 447,
+      "stage2_pct": 29.9776,
+      "cond_pct": 58.8367,
+      "avg_pack_years": 7.001
+    },
+    {
+      "age_group": "60+",
+      "gender": "Other",
+      "region": "Central",
+      "patients": 13,
+      "stage2_pct": 15.3846,
+      "cond_pct": 76.9231,
+      "avg_pack_years": 11.5577
+    },
+    {
+      "age_group": "60+",
+      "gender": "Other",
+      "region": "East",
+      "patients": 26,
+      "stage2_pct": 30.7692,
+      "cond_pct": 53.8462,
+      "avg_pack_years": 7.2538
+    },
+    {
+      "age_group": "60+",
+      "gender": "Other",
+      "region": "North",
+      "patients": 19,
+      "stage2_pct": 36.8421,
+      "cond_pct": 78.9474,
+      "avg_pack_years": 5.3211
+    },
+    {
+      "age_group": "60+",
+      "gender": "Other",
+      "region": "South",
+      "patients": 12,
+      "stage2_pct": 33.3333,
+      "cond_pct": 41.6667,
+      "avg_pack_years": 5.1708
+    },
+    {
+      "age_group": "60+",
+      "gender": "Other",
+      "region": "West",
+      "patients": 7,
+      "stage2_pct": 14.2857,
+      "cond_pct": 71.4286,
+      "avg_pack_years": 4.9286
+    }
+  ],
+  "age_summary": [
+    {
+      "age_group": "18\u201329",
+      "patients": 1774,
+      "stage2_pct": 16.6855,
+      "cond_pct": 59.1883,
+      "avg_age": 23.6184
+    },
+    {
+      "age_group": "30\u201344",
+      "patients": 2213,
+      "stage2_pct": 16.7194,
+      "cond_pct": 58.8793,
+      "avg_age": 36.8577
+    },
+    {
+      "age_group": "45\u201359",
+      "patients": 2279,
+      "stage2_pct": 25.011,
+      "cond_pct": 55.9895,
+      "avg_age": 51.8881
+    },
+    {
+      "age_group": "60+",
+      "patients": 3734,
+      "stage2_pct": 32.4317,
+      "cond_pct": 57.3915,
+      "avg_age": 72.5233
+    }
+  ],
+  "region_summary": [
+    {
+      "region": "Central",
+      "patients": 1609,
+      "stage2_pct": 24.9223,
+      "cond_pct": 57.427
+    },
+    {
+      "region": "East",
+      "patients": 1746,
+      "stage2_pct": 23.5395,
+      "cond_pct": 56.5292
+    },
+    {
+      "region": "North",
+      "patients": 2400,
+      "stage2_pct": 24.8333,
+      "cond_pct": 59.75
+    },
+    {
+      "region": "South",
+      "patients": 1971,
+      "stage2_pct": 23.9472,
+      "cond_pct": 57.0269
+    },
+    {
+      "region": "West",
+      "patients": 2274,
+      "stage2_pct": 24.934,
+      "cond_pct": 57.2999
+    }
+  ],
+  "smoking_prevalence": [
+    {
+      "smoking_status": "Never Smoked",
+      "patients": 4263,
+      "diagnosed": 2490,
+      "stage2": 997,
+      "prevalence_pct": 58.4096,
+      "stage2_pct": 23.3873
+    },
+    {
+      "smoking_status": "Former Smoker",
+      "patients": 2722,
+      "diagnosed": 1550,
+      "stage2": 620,
+      "prevalence_pct": 56.9434,
+      "stage2_pct": 22.7774
+    },
+    {
+      "smoking_status": "Current Smoker",
+      "patients": 3015,
+      "diagnosed": 1732,
+      "stage2": 830,
+      "prevalence_pct": 57.4461,
+      "stage2_pct": 27.529
+    }
+  ],
+  "pack_years_cutpoints": {
+    "q1_low": 3.3000000000000003,
+    "median": 9.450000000000001,
+    "q3_high": 19.8
+  },
+  "n_pack_years_exposed": 3015
+}

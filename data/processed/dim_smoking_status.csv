@@ -1,0 +1,4 @@
+smoking_key,smoking_status,is_active_smoker,intensity_tier
+1,Current Smoker,True,Current
+2,Former Smoker,False,Former
+3,Never Smoked,False,None
