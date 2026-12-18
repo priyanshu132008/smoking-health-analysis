@@ -144,8 +144,6 @@ The `NVIDIA_API_KEY` lives only in `.env.local` / Netlify environment variables 
 
 ## 9. Limitations
 
-- **One synthetic record per patient:** each patient has a single diagnosis-date record; there are no longitudinal multi-visit labs, follow-up cholesterol panels, or repeated BP readings, so trajectories over time cannot be analyzed.
-- **Cross-sectional, not causal:** the dataset captures one snapshot per patient, so all findings are associations — smoking cannot be shown to *cause* the observed biomarker or condition differences, and reverse causation is possible.
-- **Small `Other`-gender cells:** only 189 patients (1.9%) report `Other` gender, so sub-slice rates (e.g., by region × age) carry high variance and should not drive targeted decisions.
-- **No treatment, medication, or cost columns:** the data supports risk identification and screening prioritization, but not intervention-effectiveness or cost-benefit analysis.
-- **Clinical Assistant outputs are analytics summaries, not medical advice:** every number it cites is drawn from the verified aggregates, but the assistant is a data-exploration aid for managers and analysts — clinical decisions require qualified clinicians.
+1. **Cross-sectional, not causal:** each patient is a single snapshot, so all findings are associations — smoking cannot be shown to *cause* the observed biomarker or condition differences, and reverse causation is possible.
+2. **One synthetic record per patient:** there are no longitudinal multi-visit labs, repeated BP readings, or follow-up cholesterol panels, so trajectories over time cannot be analyzed.
+3. **Clinical Assistant outputs are analytics summaries, not medical advice:** every number it cites is drawn from the verified aggregates, but clinical decisions require qualified clinicians.
