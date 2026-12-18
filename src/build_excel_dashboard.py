@@ -158,10 +158,16 @@ SLICERS = [
 
 
 def crit():
-    """The 6 slicer criteria pairs for COUNTIFS/SUMIFS/AVERAGEIFS."""
+    """The 6 slicer criteria pairs for COUNTIFS/SUMIFS/AVERAGEIFS.
+
+    Each pair references a hidden helper cell (T1..T6) that resolves the
+    slicer to a COUNTIFS criteria string: "*" when the slicer is "All",
+    otherwise the selected value. (Plain cell-ref criteria keeps the formulas
+    evaluable by Python engines as well as Excel.)
+    """
     return ",".join(
-        f'Data!${COL[col]}:${COL[col]},IF(${cell}="All","*",{cell})'
-        for col, cell, _, _ in SLICERS)
+        f'Data!${COL[col]}$2:${COL[col]}$10001,$T${i}'
+        for i, (col, _, _, _) in enumerate(SLICERS, 1))
 
 
 CRIT = crit()
@@ -200,26 +206,32 @@ dash["H4"].value = ("Pick a value in any dropdown to cross-filter every KPI card
                     "\"All\" removes that filter.")
 dash["H4"].font, dash["H4"].alignment = F_SUBT, Alignment(wrap_text=True, vertical="center")
 
+# hidden criteria helpers (T1..T6): resolve each slicer to a COUNTIFS criteria
+# string ("*" for All) so every summary formula uses plain cell-ref criteria
+for i, (col, cell, _, _) in enumerate(SLICERS, 1):
+    dash[f"T{i}"] = f'=IF({cell}="All","*",{cell})'
+dash.column_dimensions["T"].hidden = True
+
 # --- KPI card strip (same 7 cards as the web app)
 KPIS = [
     ("Total Patients", "=COUNTIFS(%s)" % CRIT, "#,##0", False, None),
-    ("Active Smokers", '=COUNTIFS(Data!$R:$R,"Yes",%s)' % CRIT, "#,##0", True,
+    ("Active Smokers", '=COUNTIFS(Data!R$2:R$10001,"Yes",%s)' % CRIT, "#,##0", True,
      '=TEXT(IFERROR(B8/A8*100,0),"0.0")&"% of current slice"'),
-    ("Diagnosed Patients", '=COUNTIFS(Data!$S:$S,"Yes",%s)' % CRIT, "#,##0", False,
+    ("Diagnosed Patients", '=COUNTIFS(Data!S$2:S$10001,"Yes",%s)' % CRIT, "#,##0", False,
      '=TEXT(IFERROR(C8/A8*100,0),"0.0")&"% prevalence"'),
     ("Organ Categories", "=%s" % "+".join(
-        f'(COUNTIFS(Data!${COL["organ_category"]}:${COL["organ_category"]},"{o}",{CRIT})>0)'
+        f'(COUNTIFS(Data!${COL["organ_category"]}$2:${COL["organ_category"]}$10001,"{o}",{CRIT})>0)'
         for o in ORGANS), "0", False,
      "=%s&\" distinct conditions\"" % "+".join(
-         f'(COUNTIFS(Data!${COL["diagnosed_condition"]}:${COL["diagnosed_condition"]},"{c}",{CRIT})>0)'
+         f'(COUNTIFS(Data!${COL["diagnosed_condition"]}$2:${COL["diagnosed_condition"]}$10001,"{c}",{CRIT})>0)'
          for c in CONDITIONS)),
-    ("Avg Cholesterol", '=IFERROR(AVERAGEIFS(Data!$K:$K,%s),0)' % CRIT, "0.0", False, '"mg/dL"'),
-    ("Avg Blood Pressure", '=TEXT(IFERROR(AVERAGEIFS(Data!$L:$L,%s),0),"0.0")&" / "&'
-     'TEXT(IFERROR(AVERAGEIFS(Data!$M:$M,%s),0),"0.0")' % (CRIT, CRIT), None, False,
+    ("Avg Cholesterol", '=IFERROR(AVERAGEIFS(Data!K$2:K$10001,%s),0)' % CRIT, "0.0", False, '"mg/dL"'),
+    ("Avg Blood Pressure", '=TEXT(IFERROR(AVERAGEIFS(Data!L$2:L$10001,%s),0),"0.0")&" / "&'
+     'TEXT(IFERROR(AVERAGEIFS(Data!M$2:M$10001,%s),0),"0.0")' % (CRIT, CRIT), None, False,
      '"systolic/diastolic mmHg"'),
-    ("High-Risk Cohort %", '=IFERROR(COUNTIFS(Data!$Q:$Q,"Stage 2 Hypertension",%s)/A8*100,0)'
+    ("High-Risk Cohort %", '=IFERROR(COUNTIFS(Data!Q$2:Q$10001,"Stage 2 Hypertension",%s)/A8*100,0)'
      % CRIT, '0.0"%"', True,
-     '=TEXT(COUNTIFS(Data!$Q:$Q,"Stage 2 Hypertension",%s),"#,##0")&" Stage 2 Hypertension"'
+     '=TEXT(COUNTIFS(Data!Q$2:Q$10001,"Stage 2 Hypertension",%s),"#,##0")&" Stage 2 Hypertension"'
      % CRIT),
 ]
 for k, (label, formula, numfmt, danger, sub) in enumerate(KPIS):
@@ -269,10 +281,10 @@ table_header(dash, (r + 1, 1), ["Smoking Status", "Patients", "Diagnosed",
 for i, s in enumerate(SMOKING):
     rr = r + 2 + i
     dash.cell(rr, 1, s)
-    dash.cell(rr, 2, f'=COUNTIFS(Data!$F:$F,"{s}",{CRIT})').number_format = "#,##0"
-    dash.cell(rr, 3, f'=COUNTIFS(Data!$F:$F,"{s}",Data!$S:$S,"Yes",{CRIT})').number_format = "#,##0"
+    dash.cell(rr, 2, f'=COUNTIFS(Data!F$2:F$10001,"{s}",{CRIT})').number_format = "#,##0"
+    dash.cell(rr, 3, f'=COUNTIFS(Data!F$2:F$10001,"{s}",Data!S$2:S$10001,"Yes",{CRIT})').number_format = "#,##0"
     dash.cell(rr, 4, f'=IFERROR(C{rr}/B{rr}*100,0)').number_format = '0.0"%"'
-    dash.cell(rr, 5, f'=IFERROR(COUNTIFS(Data!$F:$F,"{s}",Data!$Q:$Q,"Stage 2 Hypertension",'
+    dash.cell(rr, 5, f'=IFERROR(COUNTIFS(Data!F$2:F$10001,"{s}",Data!Q$2:Q$10001,"Stage 2 Hypertension",'
                      f'{CRIT})/B{rr}*100,0)').number_format = '0.0"%"'
 style_body(dash, r + 2, r + 4, 1, 5)
 ch = BarChart()
@@ -294,7 +306,7 @@ for i, a in enumerate(AGES):
     rr = r + 2 + i
     dash.cell(rr, 1, a)
     for j, b in enumerate(BPS):
-        dash.cell(rr, 2 + j, f'=COUNTIFS(Data!$P:$P,"{a}",Data!$Q:$Q,"{b}",{CRIT})'
+        dash.cell(rr, 2 + j, f'=COUNTIFS(Data!P$2:P$10001,"{a}",Data!Q$2:Q$10001,"{b}",{CRIT})'
                  ).number_format = "#,##0"
     dash.cell(rr, 6, f"=SUM(B{rr}:E{rr})").number_format = "#,##0"
 style_body(dash, r + 2, r + 5, 1, 6)
@@ -318,7 +330,7 @@ table_header(dash, (r + 1, 1), ["Diagnosed Condition", "Patients"])
 for i, cond in enumerate(order):
     rr = r + 2 + i
     dash.cell(rr, 1, cond)
-    dash.cell(rr, 2, f'=COUNTIFS(Data!$J:$J,"{cond}",{CRIT})').number_format = "#,##0"
+    dash.cell(rr, 2, f'=COUNTIFS(Data!J$2:J$10001,"{cond}",{CRIT})').number_format = "#,##0"
 style_body(dash, r + 2, r + 1 + len(order), 1, 2)
 ch = BarChart()
 ch.type, ch.title = "bar", "Top Diagnosed Conditions (patients)"
@@ -337,14 +349,14 @@ table_header(dash, (r + 1, 1), ["Organ Category", "Patients", "Diagnosed %",
 for i, o in enumerate(ORGANS):
     rr = r + 2 + i
     dash.cell(rr, 1, o)
-    dash.cell(rr, 2, f'=COUNTIFS(Data!$I:$I,"{o}",{CRIT})').number_format = "#,##0"
-    dash.cell(rr, 3, f'=IFERROR(COUNTIFS(Data!$I:$I,"{o}",Data!$S:$S,"Yes",{CRIT})/B{rr}*100,0)'
+    dash.cell(rr, 2, f'=COUNTIFS(Data!I$2:I$10001,"{o}",{CRIT})').number_format = "#,##0"
+    dash.cell(rr, 3, f'=IFERROR(COUNTIFS(Data!I$2:I$10001,"{o}",Data!S$2:S$10001,"Yes",{CRIT})/B{rr}*100,0)'
              ).number_format = '0.0"%"'
-    dash.cell(rr, 4, f'=IFERROR(COUNTIFS(Data!$I:$I,"{o}",Data!$Q:$Q,"Stage 2 Hypertension",'
+    dash.cell(rr, 4, f'=IFERROR(COUNTIFS(Data!I$2:I$10001,"{o}",Data!Q$2:Q$10001,"Stage 2 Hypertension",'
                      f'{CRIT})/B{rr}*100,0)').number_format = '0.0"%"'
-    dash.cell(rr, 5, f'=IFERROR(AVERAGEIFS(Data!$K:$K,Data!$I:$I,"{o}",{CRIT}),0)'
+    dash.cell(rr, 5, f'=IFERROR(AVERAGEIFS(Data!K$2:K$10001,Data!I$2:I$10001,"{o}",{CRIT}),0)'
              ).number_format = "0.0"
-    dash.cell(rr, 6, f'=IFERROR(AVERAGEIFS(Data!$L:$L,Data!$I:$I,"{o}",{CRIT}),0)'
+    dash.cell(rr, 6, f'=IFERROR(AVERAGEIFS(Data!L$2:L$10001,Data!I$2:I$10001,"{o}",{CRIT}),0)'
              ).number_format = "0.0"
 style_body(dash, r + 2, r + 6, 1, 6)
 ch = BarChart()
@@ -365,12 +377,12 @@ table_header(dash, (r + 1, 1), ["Age Group", "Patients", "Stage 2 %", "Diagnosed
 for i, a in enumerate(AGES):
     rr = r + 2 + i
     dash.cell(rr, 1, a)
-    dash.cell(rr, 2, f'=COUNTIFS(Data!$P:$P,"{a}",{CRIT})').number_format = "#,##0"
-    dash.cell(rr, 3, f'=IFERROR(COUNTIFS(Data!$P:$P,"{a}",Data!$Q:$Q,"Stage 2 Hypertension",'
+    dash.cell(rr, 2, f'=COUNTIFS(Data!P$2:P$10001,"{a}",{CRIT})').number_format = "#,##0"
+    dash.cell(rr, 3, f'=IFERROR(COUNTIFS(Data!P$2:P$10001,"{a}",Data!Q$2:Q$10001,"Stage 2 Hypertension",'
                      f'{CRIT})/B{rr}*100,0)').number_format = '0.0"%"'
-    dash.cell(rr, 4, f'=IFERROR(COUNTIFS(Data!$P:$P,"{a}",Data!$S:$S,"Yes",{CRIT})/B{rr}*100,0)'
+    dash.cell(rr, 4, f'=IFERROR(COUNTIFS(Data!P$2:P$10001,"{a}",Data!S$2:S$10001,"Yes",{CRIT})/B{rr}*100,0)'
              ).number_format = '0.0"%"'
-    dash.cell(rr, 5, f'=IFERROR(AVERAGEIFS(Data!$B:$B,Data!$P:$P,"{a}",{CRIT}),0)'
+    dash.cell(rr, 5, f'=IFERROR(AVERAGEIFS(Data!B$2:B$10001,Data!P$2:P$10001,"{a}",{CRIT}),0)'
              ).number_format = "0.0"
 style_body(dash, r + 2, r + 5, 1, 5)
 ch = BarChart()
@@ -406,8 +418,8 @@ for i, (label, col) in enumerate(bio):
     rr = r + 2 + i
     an.cell(rr, 1, label)
     for j, s in enumerate(SMOKING):
-        an.cell(rr, 2 + j, f'=IFERROR(AVERAGEIFS(Data!${COL[col]}:${COL[col]},'
-                          f'Data!$F:$F,"{s}"),0)').number_format = "0.0"
+        an.cell(rr, 2 + j, f'=IFERROR(AVERAGEIFS(Data!${COL[col]}$2:${COL[col]}$10001,'
+                          f'Data!F$2:F$10001,"{s}"),0)').number_format = "0.0"
     an.cell(rr, 5, f"=D{rr}-B{rr}").number_format = "+0.0;-0.0;0.0"
 style_body(an, r + 2, r + 6, 1, 5)
 
@@ -420,10 +432,10 @@ table_header(an, (r + 1, 1), ["Pack-Years Tier", "Exposed Smokers",
 for i, t in enumerate(PY_TIERS):
     rr = r + 2 + i
     an.cell(rr, 1, t)
-    an.cell(rr, 2, f'=COUNTIFS(Data!$V:$V,"{t}",Data!$F:$F,"Current Smoker")'
+    an.cell(rr, 2, f'=COUNTIFS(Data!V$2:V$10001,"{t}",Data!F$2:F$10001,"Current Smoker")'
              ).number_format = "#,##0"
-    an.cell(rr, 3, f'=COUNTIFS(Data!$V:$V,"{t}",Data!$F:$F,"Current Smoker",'
-                    f'Data!$Q:$Q,"Stage 2 Hypertension")').number_format = "#,##0"
+    an.cell(rr, 3, f'=COUNTIFS(Data!V$2:V$10001,"{t}",Data!F$2:F$10001,"Current Smoker",'
+                    f'Data!Q$2:Q$10001,"Stage 2 Hypertension")').number_format = "#,##0"
     an.cell(rr, 4, f"=IFERROR(C{rr}/B{rr}*100,0)").number_format = '0.0"%"'
 style_body(an, r + 2, r + 5, 1, 4)
 ch = BarChart()
@@ -445,8 +457,8 @@ table_header(an, (r + 1, 1), ["Intensity Tier", "Patients", "Stage 2 %"])
 for i, t in enumerate(TIERS):
     rr = r + 2 + i
     an.cell(rr, 1, t)
-    an.cell(rr, 2, f'=COUNTIFS(Data!$T:$T,"{t}")').number_format = "#,##0"
-    an.cell(rr, 3, f'=IFERROR(COUNTIFS(Data!$T:$T,"{t}",Data!$Q:$Q,"Stage 2 Hypertension")'
+    an.cell(rr, 2, f'=COUNTIFS(Data!T$2:T$10001,"{t}")').number_format = "#,##0"
+    an.cell(rr, 3, f'=IFERROR(COUNTIFS(Data!T$2:T$10001,"{t}",Data!Q$2:Q$10001,"Stage 2 Hypertension")'
                     f'/B{rr}*100,0)').number_format = '0.0"%"'
 style_body(an, r + 2, r + 5, 1, 3)
 ch = BarChart()
@@ -466,7 +478,7 @@ for i, a in enumerate(AGES):
     rr = r + 2 + i
     an.cell(rr, 1, a)
     for j, g in enumerate(GENDERS):
-        an.cell(rr, 2 + j, f'=COUNTIFS(Data!$P:$P,"{a}",Data!$C:$C,"{g}")'
+        an.cell(rr, 2 + j, f'=COUNTIFS(Data!P$2:P$10001,"{a}",Data!C$2:C$10001,"{g}")'
                  ).number_format = "#,##0"
     an.cell(rr, 5, f"=SUM(B{rr}:D{rr})").number_format = "#,##0"
 style_body(an, r + 2, r + 5, 1, 5)
@@ -478,12 +490,12 @@ table_header(an, (r + 1, 1), ["Region", "Patients", "Stage 2 %", "Diagnosed %", 
 for i, g in enumerate(REGIONS):
     rr = r + 2 + i
     an.cell(rr, 1, g)
-    an.cell(rr, 2, f'=COUNTIFS(Data!$D:$D,"{g}")').number_format = "#,##0"
-    an.cell(rr, 3, f'=IFERROR(COUNTIFS(Data!$D:$D,"{g}",Data!$Q:$Q,"Stage 2 Hypertension")'
+    an.cell(rr, 2, f'=COUNTIFS(Data!D$2:D$10001,"{g}")').number_format = "#,##0"
+    an.cell(rr, 3, f'=IFERROR(COUNTIFS(Data!D$2:D$10001,"{g}",Data!Q$2:Q$10001,"Stage 2 Hypertension")'
                     f'/B{rr}*100,0)').number_format = '0.0"%"'
-    an.cell(rr, 4, f'=IFERROR(COUNTIFS(Data!$D:$D,"{g}",Data!$S:$S,"Yes")/B{rr}*100,0)'
+    an.cell(rr, 4, f'=IFERROR(COUNTIFS(Data!D$2:D$10001,"{g}",Data!S$2:S$10001,"Yes")/B{rr}*100,0)'
              ).number_format = '0.0"%"'
-    an.cell(rr, 5, f'=IFERROR(AVERAGEIFS(Data!$N:$N,Data!$D:$D,"{g}"),0)'
+    an.cell(rr, 5, f'=IFERROR(AVERAGEIFS(Data!N$2:N$10001,Data!D$2:D$10001,"{g}"),0)'
              ).number_format = "0.0"
 style_body(an, r + 2, r + 6, 1, 5)
 
@@ -500,35 +512,35 @@ au.row_dimensions[1].height = 26
 table_header(au, (3, 1), ["KPI", "Excel formula (as used in workbook)", "Live Excel output",
                          "Python baseline", "Diff"])
 K = AGG["kpis"]
-organ_terms = "+".join(f'(COUNTIFS(Data!$I:$I,"{o}")>0)' for o in ORGANS)
-cond_terms = "+".join(f'(COUNTIFS(Data!$J:$J,"{c}")>0)' for c in CONDITIONS)
-CNT_ALL = 'COUNTIFS(Data!$A:$A,"*")'
+organ_terms = "+".join(f'(COUNTIFS(Data!I$2:I$10001,"{o}")>0)' for o in ORGANS)
+cond_terms = "+".join(f'(COUNTIFS(Data!J$2:J$10001,"{c}")>0)' for c in CONDITIONS)
+CNT_ALL = 'COUNTIFS(Data!A$2:A$10001,"*")'
 # (name, formula text for display, standalone live formula, baseline, number format)
 rows = [
     ("Total Patients", f'={CNT_ALL}', f'={CNT_ALL}', K["total_patients"], "#,##0"),
-    ("Active Smokers", '=COUNTIFS(Data!$R:$R,"Yes")', '=COUNTIFS(Data!$R:$R,"Yes")',
+    ("Active Smokers", '=COUNTIFS(Data!R$2:R$10001,"Yes")', '=COUNTIFS(Data!R$2:R$10001,"Yes")',
      K["active_smokers"], "#,##0"),
     ("Active Smoker %", '=IFERROR(Active Smokers / Total Patients * 100, 0)',
-     f'=IFERROR(COUNTIFS(Data!$R:$R,"Yes")/{CNT_ALL}*100,0)', K["active_smoker_pct"], "0.00"),
-    ("Diagnosed Patients", '=COUNTIFS(Data!$S:$S,"Yes")', '=COUNTIFS(Data!$S:$S,"Yes")',
+     f'=IFERROR(COUNTIFS(Data!R$2:R$10001,"Yes")/{CNT_ALL}*100,0)', K["active_smoker_pct"], "0.00"),
+    ("Diagnosed Patients", '=COUNTIFS(Data!S$2:S$10001,"Yes")', '=COUNTIFS(Data!S$2:S$10001,"Yes")',
      K["diagnosed_patients"], "#,##0"),
     ("Diagnosed %", '=IFERROR(Diagnosed Patients / Total Patients * 100, 0)',
-     f'=IFERROR(COUNTIFS(Data!$S:$S,"Yes")/{CNT_ALL}*100,0)', K["diagnosed_pct"], "0.00"),
-    ("Stage 2 Hypertension Count", '=COUNTIFS(Data!$Q:$Q,"Stage 2 Hypertension")',
-     '=COUNTIFS(Data!$Q:$Q,"Stage 2 Hypertension")', K["stage2_hypertension_count"], "#,##0"),
+     f'=IFERROR(COUNTIFS(Data!S$2:S$10001,"Yes")/{CNT_ALL}*100,0)', K["diagnosed_pct"], "0.00"),
+    ("Stage 2 Hypertension Count", '=COUNTIFS(Data!Q$2:Q$10001,"Stage 2 Hypertension")',
+     '=COUNTIFS(Data!Q$2:Q$10001,"Stage 2 Hypertension")', K["stage2_hypertension_count"], "#,##0"),
     ("High-Risk Cohort %", '=IFERROR(Stage 2 Count / Total Patients * 100, 0)',
-     f'=IFERROR(COUNTIFS(Data!$Q:$Q,"Stage 2 Hypertension")/{CNT_ALL}*100,0)',
+     f'=IFERROR(COUNTIFS(Data!Q$2:Q$10001,"Stage 2 Hypertension")/{CNT_ALL}*100,0)',
      K["high_risk_cohort_pct"], "0.00"),
-    ("Avg Cholesterol (mg/dL)", '=AVERAGEIFS(Data!$K:$K,Data!$A:$A,"*")',
-     '=AVERAGEIFS(Data!$K:$K,Data!$A:$A,"*")', K["avg_cholesterol"], "0.0000"),
-    ("Avg Systolic BP (mmHg)", '=AVERAGEIFS(Data!$L:$L,Data!$A:$A,"*")',
-     '=AVERAGEIFS(Data!$L:$L,Data!$A:$A,"*")', K["avg_systolic_bp"], "0.0000"),
-    ("Avg Diastolic BP (mmHg)", '=AVERAGEIFS(Data!$M:$M,Data!$A:$A,"*")',
-     '=AVERAGEIFS(Data!$M:$M,Data!$A:$A,"*")', K["avg_diastolic_bp"], "0.0000"),
-    ("Avg BMI (kg/m²)", '=AVERAGEIFS(Data!$N:$N,Data!$A:$A,"*")',
-     '=AVERAGEIFS(Data!$N:$N,Data!$A:$A,"*")', K["avg_bmi"], "0.0000"),
-    ("Avg Resting Heart Rate (bpm)", '=AVERAGEIFS(Data!$O:$O,Data!$A:$A,"*")',
-     '=AVERAGEIFS(Data!$O:$O,Data!$A:$A,"*")', K["avg_resting_heart_rate"], "0.0000"),
+    ("Avg Cholesterol (mg/dL)", '=AVERAGEIFS(Data!K$2:K$10001,Data!A$2:A$10001,"*")',
+     '=AVERAGEIFS(Data!K$2:K$10001,Data!A$2:A$10001,"*")', K["avg_cholesterol"], "0.0000"),
+    ("Avg Systolic BP (mmHg)", '=AVERAGEIFS(Data!L$2:L$10001,Data!A$2:A$10001,"*")',
+     '=AVERAGEIFS(Data!L$2:L$10001,Data!A$2:A$10001,"*")', K["avg_systolic_bp"], "0.0000"),
+    ("Avg Diastolic BP (mmHg)", '=AVERAGEIFS(Data!M$2:M$10001,Data!A$2:A$10001,"*")',
+     '=AVERAGEIFS(Data!M$2:M$10001,Data!A$2:A$10001,"*")', K["avg_diastolic_bp"], "0.0000"),
+    ("Avg BMI (kg/m²)", '=AVERAGEIFS(Data!N$2:N$10001,Data!A$2:A$10001,"*")',
+     '=AVERAGEIFS(Data!N$2:N$10001,Data!A$2:A$10001,"*")', K["avg_bmi"], "0.0000"),
+    ("Avg Resting Heart Rate (bpm)", '=AVERAGEIFS(Data!O$2:O$10001,Data!A$2:A$10001,"*")',
+     '=AVERAGEIFS(Data!O$2:O$10001,Data!A$2:A$10001,"*")', K["avg_resting_heart_rate"], "0.0000"),
     ("Organ Categories (distinct)", "=" + organ_terms, "=" + organ_terms,
      K["organ_categories"], "0"),
     ("Distinct Diagnosed Conditions", "=" + cond_terms, "=" + cond_terms,
