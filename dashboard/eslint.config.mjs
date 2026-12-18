@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    ".netlify/**",  // Netlify deploy build artifacts (regenerated per deploy)
     "next-env.d.ts",
   ]),
 ]);
