@@ -1,6 +1,6 @@
 # Smoking and Health Analysis Dashboard
 
-**Student:** Priyanshu Sawant | **Tool used:** Next.js (Interactive Web BI Dashboard with Star Schema & DAX Parity), Python / Pandas & Jupyter, NVIDIA NIM Clinical Assistant
+**Student:** Priyanshu Sawant | **Tool used:** Next.js (Interactive Web BI Dashboard with Star Schema & DAX Parity), Python / Pandas & Jupyter, NVIDIA NIM Clinical Assistant, Excel (formula-linked companion workbook)
 
 **Live Interactive Dashboard:** https://smoking-health-analysis.netlify.app
 
@@ -21,6 +21,7 @@
 │   ├── statistical_findings.json               #   all p-values cited below
 │   └── audit_report.json                       #   data-quality audit evidence
 ├── dashboard/                                  # Next.js BI dashboard + Clinical Assistant
+│   └── Smoking_Health_Dashboard.xlsx           #   formula-linked Excel companion workbook
 ├── screenshots/dashboard.png                   # full-page Overview capture (1440px)
 ├── screenshots/dashboard.pdf                   # all 4 tabs, one per page
 ├── notebooks/01_eda_star_schema_and_dax.ipynb  # EDA, Star Schema & DAX walkthrough
@@ -122,6 +123,8 @@ Open the [live dashboard](https://smoking-health-analysis.netlify.app) (or run i
 - **Six cross-filtering slicers** apply globally across every chart and KPI card: **Smoking Status** (Never Smoked / Former Smoker / Current Smoker), **Age Group** (18–29 / 30–44 / 45–59 / 60+), **Gender** (Female / Male / Other), **Organ Category** (Heart / Lungs / Liver / Kidneys / No Recorded Organ Condition), **BP Risk Category** (Normal / Elevated / Stage 1 / Stage 2 Hypertension), and **Region** (North / South / East / West / Central). Selecting values filters all 7 KPI cards and every chart on the active tab; active filter counts show on each slicer chip, and the **Reset** button clears every slicer in a single click.
 - **Four tabs:** **Overview** (KPI cards, smoking vs condition prevalence, biomarker lift, 100% stacked BP risk by age group, top conditions, organ breakdown), **Clinical Biomarkers** (BP / cholesterol / BMI / RHR by smoking status, intensity tiers, organ × condition matrix), **Demographics & Regions** (age × gender × smoking crosstab, regional matrices, diagnosis-date trends), and **Data Model & DAX** (the Star Schema diagram, table row counts, relationships, and the full verbatim DAX formula library with live evaluated values).
 - **Clinical Assistant** (NVIDIA NIM, server-side only): ask any question about the dataset — diagnosis dates, months, regions, slicer combinations, or KPIs — and every answer is grounded in the verified aggregates and statistical findings, with a **one-click PDF report download** of the full conversation and its exact slicer/KPI context. Assistant answers are analytics summaries, not medical advice.
+
+- **Formula-linked Excel companion** (`dashboard/Smoking_Health_Dashboard.xlsx`): the same dashboard as a working Excel workbook, built by `src/build_excel_dashboard.py`. The **Dashboard** tab has six data-validation dropdowns mirroring the web slicers (Smoking Status, Age Group, Gender, Organ Category, BP Risk Category, Region), the same 7 KPI cards, and 5 native Excel charts — every value recalculates live from the **Data** tab (all 10,000 rows + derived Age Group / BP Risk / pack-years helper columns) using only classic formulas (`COUNTIFS`/`AVERAGEIFS`/`IFERROR`/`TEXT`). The **Biomarkers & Demographics** tab carries the pivot-style matrices, and **KPI_Formula_Audit** reconciles every Excel formula to the parity-tested Python baselines (Diff = 0.00).
 
 **Local setup:**
 
