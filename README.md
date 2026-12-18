@@ -110,11 +110,9 @@ All numbers and p-values below come from `statistical_findings.json` and `dashbo
 
 ## 7. Recommendations
 
-1. **Tier hypertension screening by pack-years, not cigarettes per day.** Enroll ever-smokers above the top pack-years quartile (>19.8 pack-years) into an intensive BP-protocol track: that quartile carries 33.2% Stage 2 hypertension vs 23.2% in the lowest quartile (trend p = 2.0×10⁻⁴). *(Finding 2)*
-2. **Make the 60+ cohort the default priority segment.** It is 37.3% of the population but 49.5% of all Stage 2 cases, reaching 36.0% Stage 2 prevalence among current smokers — allocate annual BP + lipid screening capacity proportionally. *(Finding 3)*
-3. **Run universal BP screening across every clinic and organ pathway.** Stage 2 hypertension is uniform across organ systems (24.1%–25.0%) and regions (≤1.4pp spread), so measurement should be universal at every visit, with intervention triggered by systolic/diastolic thresholds rather than demographic targeting. *(Findings 4–5)*
-4. **Lead prevention with cessation-timing interventions.** Duration of smoking drives risk (years-smoking ρ = +0.09, p = 2.1×10⁻⁷) while daily intensity is flat — earlier-cessation messaging delivers more risk reduction per dollar than volume-reduction messaging. *(Finding 2)*
-5. **Stand up organ-specific respiratory care pathways.** COPD alone affects 717 patients and 3 of the top 5 conditions are lung-related — pair spirometry screening with the hypertension protocol for every current smoker aged 45+. *(Finding 4)*
+1. **Tier screening by pack-years, not cigarettes per day — and time cessation interventions accordingly.** Enroll ever-smokers above the top pack-years quartile (>19.8 pack-years) into an intensive BP-protocol track: that quartile carries 33.2% Stage 2 hypertension vs 23.2% in the lowest quartile (trend p = 2.0×10⁻⁴). Because duration of smoking drives risk (years-smoking ρ = +0.09, p = 2.1×10⁻⁷) while daily intensity is flat (ρ = 0.003, p = 0.87), earlier-cessation messaging delivers more risk reduction per dollar than volume-reduction messaging. *(Finding 2)*
+2. **Make the 60+ cohort the default priority segment.** It is 37.3% of the population but 49.5% of all Stage 2 hypertension cases, reaching 36.0% Stage 2 prevalence among 60+ current smokers — allocate annual BP + lipid screening capacity proportionally. *(Finding 3)*
+3. **Run universal BP screening across every clinic, paired with organ-specific respiratory pathways.** Stage 2 hypertension is uniform across organ systems (24.1%–25.0%) and regions (≤1.4pp spread), so measure BP universally at every visit and trigger intervention by systolic/diastolic thresholds; in parallel, pair spirometry screening with the hypertension protocol for every current smoker aged 45+, since COPD (717 patients) is the top condition and 3 of the top 5 are lung-related. *(Findings 4–5)*
 
 ## 8. How to use the dashboard
 
